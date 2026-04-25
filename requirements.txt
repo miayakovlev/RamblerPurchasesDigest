@@ -1,0 +1,4 @@
+apscheduler
+beautifulsoup4
+python-dotenv
+imap-tools
