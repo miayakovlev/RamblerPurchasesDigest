@@ -122,3 +122,20 @@ journalctl -u rambler-digest.service -f
 - Сервис держит процесс запущенным постоянно.
 - Планировщик в `main.py` запускает задачу ежедневно в `23:00` по `Europe/Moscow`.
 - Отчет всегда перезаписывается в один файл: `output/RECIEPTSTORE.md`.
+
+## 7. После правок в `.env` на сервере
+
+Переменные из `.env` читаются при **старте** процесса. Чтобы применить новые логин, пароль, `SCHEDULE_HOUR` и т.д., перезапустите unit:
+
+```bash
+sudo systemctl restart rambler-digest.service
+sudo systemctl status rambler-digest.service
+```
+
+Убедиться, что сервис поднялся без ошибок, можно в логах:
+
+```bash
+journalctl -u rambler-digest.service -n 50 --no-pager
+```
+
+`daemon-reload` нужен только если вы **меняли** файл `rambler-digest.service` (unit systemd), а не сам `.env`.
