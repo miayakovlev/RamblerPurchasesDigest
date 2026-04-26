@@ -253,7 +253,7 @@ def load_config() -> AppConfig:
         folder_name=os.getenv("RAMBLER_FOLDER", "Покупки"),
         output_dir=output_dir,
         timezone_name=os.getenv("APP_TIMEZONE", "Europe/Moscow"),
-        schedule_hour=int(os.getenv("SCHEDULE_HOUR", "7")),
+        schedule_hour=int(os.getenv("SCHEDULE_HOUR", "23")),
         schedule_minute=int(os.getenv("SCHEDULE_MINUTE", "0")),
     )
 

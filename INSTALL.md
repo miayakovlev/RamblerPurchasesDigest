@@ -1,6 +1,6 @@
 # Установка на Linux-сервер
 
-Инструкция для запуска `RamblerPurchasesDigest` на Linux так, чтобы сбор почты выполнялся 1 раз в сутки в `07:00` по Москве, а отчет перезаписывался в `output/RECIEPTSTORE.md`.
+Инструкция для запуска `RamblerPurchasesDigest` на Linux так, чтобы сбор почты выполнялся 1 раз в сутки в `23:00` по Москве, а отчет перезаписывался в `output/RECIEPTSTORE.md`.
 
 ## 1. Установить системные зависимости
 
@@ -50,7 +50,7 @@ RAMBLER_IMAP_PORT=993
 RAMBLER_FOLDER=Покупки
 
 APP_TIMEZONE=Europe/Moscow
-SCHEDULE_HOUR=7
+SCHEDULE_HOUR=23
 SCHEDULE_MINUTE=0
 
 OUTPUT_DIR=output
@@ -120,5 +120,5 @@ journalctl -u rambler-digest.service -f
 ## 6. Как работает расписание
 
 - Сервис держит процесс запущенным постоянно.
-- Планировщик в `main.py` запускает задачу ежедневно в `07:00` по `Europe/Moscow`.
+- Планировщик в `main.py` запускает задачу ежедневно в `23:00` по `Europe/Moscow`.
 - Отчет всегда перезаписывается в один файл: `output/RECIEPTSTORE.md`.
